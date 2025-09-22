@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.springframework.ai.model.ModelResponse;
-import org.springframework.util.CollectionUtils;
+import org.springframework.util.Assert;
 
 /**
  * The image completion (e.g. imageGeneration) response returned by an AI provider.
@@ -76,9 +76,7 @@ public class ImageResponse implements ModelResponse<ImageGeneration> {
 	 */
 	@Override
 	public ImageGeneration getResult() {
-		if (CollectionUtils.isEmpty(this.imageGenerations)) {
-			return null;
-		}
+		Assert.notEmpty(this.imageGenerations, "No image generation data available.");
 		return this.imageGenerations.get(0);
 	}
 

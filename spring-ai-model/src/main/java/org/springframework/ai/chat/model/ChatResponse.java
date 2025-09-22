@@ -87,9 +87,7 @@ public class ChatResponse implements ModelResponse<Generation> {
 	 * @return Returns the first {@link Generation} in the generations list.
 	 */
 	public Generation getResult() {
-		if (CollectionUtils.isEmpty(this.generations)) {
-			return null;
-		}
+		Assert.notEmpty(this.generations, "No generation data available.");
 		return this.generations.get(0);
 	}
 
